@@ -11,13 +11,13 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeep &amp; Jetski Rentals in Puerto Rico | DP Transport</title>
-  <meta name="description" content="Jeep and jetski rentals in Puerto Rico. Rent a Jeep Wrangler by the day or take a jetski out in the metro area, and explore the island on your own schedule." />
+  <title>Jeep Rentals in Puerto Rico | DP Transport</title>
+  <meta name="description" content="Jeep rentals in Puerto Rico. Rent a Jeep Wrangler by the day and explore the island on your own schedule." />
   <meta name="keywords" content="Puerto Rico transportation, airport transfer Puerto Rico, Rio Grande taxi, excursion transportation, port transportation, tourist transportation Puerto Rico, DP Transport" />
   <meta name="author" content="DP Transport" />
   <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Jeep &amp; Jetski Rentals in Puerto Rico | DP Transport" />
-  <meta property="og:description" content="Jeep and jetski rentals in Puerto Rico. Rent a Jeep Wrangler by the day or take a jetski out in the metro area, and explore the island on your own schedule." />
+  <meta property="og:title" content="Jeep Rentals in Puerto Rico | DP Transport" />
+  <meta property="og:description" content="Jeep rentals in Puerto Rico. Rent a Jeep Wrangler by the day and explore the island on your own schedule." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0d3557" />
   <link rel="canonical" href="https://www.dptransportpr.com/rentals.html" />
@@ -2634,7 +2634,7 @@
         <div class="container section-shell">
           <div class="section-intro">
             <h1 data-i18n="rentals_hero_title">SKIP THE DRIVER. EXPLORE PUERTO RICO YOUR WAY</h1>
-            <p data-i18n="rentals_hero_desc">Rent a Jeep for the road or a jet ski for the water and explore Puerto Rico on your own schedule.</p>
+            <p data-i18n="rentals_hero_desc">Rent a Jeep by the day and explore Puerto Rico on your own schedule.</p>
           </div>
         </div>
       </div>
@@ -2682,19 +2682,6 @@
                   <span class="tour-widget-cta" data-i18n="view_rental_book">View rental &amp; book &rarr;</span>
                 </div>
               </a>
-              <a class="tour-widget" href="jetski-rental.html">
-                <div class="tour-widget-media">
-                  <img src="jetski-1.jpg" alt="Yamaha WaveRunner jet ski rental rider on clear turquoise water in Puerto Rico" loading="lazy" decoding="async">
-                </div>
-                <div class="tour-widget-body">
-                  <h3 data-i18n="prod_jetski_title">Jetski Rental (Metro Area)</h3>
-                  <ul class="tour-widget-specs">
-                  <li><span class="spec-label" data-i18n="spec_capacity">Capacity</span><span class="spec-value" data-i18n="prod_jetski_capacity">Max. 4 people</span></li>
-                  <li><span class="spec-label" data-i18n="spec_duration">Duration</span><span class="spec-value" data-i18n="prod_jetski_duration">30 Minutes or 1 Hour</span></li>
-                  </ul>
-                  <span class="tour-widget-cta" data-i18n="view_rental_book">View rental &amp; book &rarr;</span>
-                </div>
-              </a>
             </div>
             <button type="button" class="card-carousel-btn prev" aria-label="Previous card">&#10094;</button>
             <button type="button" class="card-carousel-btn next" aria-label="Next card">&#10095;</button>
@@ -2737,7 +2724,7 @@
             <span class="step-compact-num">4</span>
             <div class="step-compact-text">
               <h3 data-i18n="step4_title">Pick Up, Explore &amp; Return</h3>
-              <p data-i18n="step4_desc">Arrive at your pickup location and follow the instructions sent to you. Grab the keys and start your adventure. When your rental is over, return the vehicle/jetski to the predetermined drop-off location.</p>
+              <p data-i18n="step4_desc">Arrive at your pickup location and follow the instructions sent to you. Grab the keys and start your adventure. When your rental is over, return the vehicle to the predetermined drop-off location.</p>
             </div>
           </li>
         </ol>
@@ -2767,12 +2754,8 @@
             <div class="booking-panel" id="panel-rentals">
               <h2 id="rentals-title" data-i18n="book_rental_title">Book a rental</h2>
               <!--
-                The rental picker sits outside both forms so choosing a vehicle can
-                swap in the right one. Each vehicle type has its own Netlify form
-                because the details differ: Jeeps are booked by the day and need the
-                driver's license, the Jetski runs in 30-minute and 1-hour slots.
-                Keeping them separate is what stops one vehicle's fields showing up
-                blank on the other's submissions.
+                The rental picker sits outside the form so the chosen Jeep is
+                carried into the "rental-booking" form through a hidden field.
               -->
               <div class="rental-picker">
                 <label for="rentalSelect" data-i18n="label_select_rental">Rentals</label>
@@ -2781,7 +2764,6 @@
                   <option value="Jeep Rental (Big Red)" data-i18n="rental_option_jeep">Jeep Rental (Big Red)</option>
                   <option value="Jeep Rental (Sky)" data-i18n="rental_option_jeep_sky">Jeep Rental (Sky)</option>
                   <option value="Jeep Rental (Red Sky)" data-i18n="rental_option_jeep_red_sky">Jeep Rental (Red Sky)</option>
-                  <option value="Jetski Rental (Metro Area)" data-i18n="rental_option_jetski">Jetski Rental (Metro Area)</option>
                 </select>
                 <div class="helper" id="rentalPickerHint" data-i18n="helper_choose_rental">Choose a rental above and the booking form will show the details we need for it.</div>
               </div>
@@ -2913,87 +2895,6 @@
                   e.formData.set('jeep', match ? match[1] : rental);
                 });
               </script>
-
-              <!-- Jetski rentals: a time slot plus a 30-minute or 1-hour length, matching the jetski page's form. -->
-              <form id="jetskiRentalForm" name="jetski-rental-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="display:none;">
-                <input type="hidden" name="form-name" value="jetski-rental-booking" />
-                <p class="hidden-field">
-                  <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
-                </p>
-                <input type="hidden" id="rentalJetskiName" name="rental" value="" />
-
-                <div class="field-grid">
-                  <div>
-                    <label for="jetskiDate" data-i18n="label_date">Date (month/day)</label>
-                    <input id="jetskiDate" name="tripDate" type="date" required />
-                  </div>
-                  <div>
-                    <label for="jetskiPickupTime" data-i18n="label_time_slot">Time slot</label>
-                    <select id="jetskiPickupTime" name="pickupTime" required>
-                      <option value="" disabled selected data-i18n="ph_pickup_time">Choose a time slot</option>
-                      <option value="9:00 AM">9:00 AM</option>
-                      <option value="9:30 AM">9:30 AM</option>
-                      <option value="10:00 AM">10:00 AM</option>
-                      <option value="10:30 AM">10:30 AM</option>
-                      <option value="11:00 AM">11:00 AM</option>
-                      <option value="11:30 AM">11:30 AM</option>
-                      <option value="12:00 PM">12:00 PM</option>
-                      <option value="12:30 PM">12:30 PM</option>
-                      <option value="1:00 PM">1:00 PM</option>
-                      <option value="1:30 PM">1:30 PM</option>
-                      <option value="2:00 PM">2:00 PM</option>
-                      <option value="2:30 PM">2:30 PM</option>
-                      <option value="3:00 PM">3:00 PM</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="field-grid">
-                  <div>
-                    <label for="jetskiLength" data-i18n="label_rental_length">Rental length</label>
-                    <select id="jetskiLength" name="rentalLength" required>
-                      <option value="" disabled selected data-i18n="ph_rental_length">Choose rental length</option>
-                      <option value="30 minutes" data-i18n="trip_length_30min">30 minutes</option>
-                      <option value="1 hour" data-i18n="trip_length_1h">1 hour</option>
-                    </select>
-                    <p id="jetskiWeekdayNote" class="booking-note" data-i18n="jetski_weekday_note" role="status" style="display:none; margin-top: 8px;">30-minute rides are available on weekends only. For Monday–Friday dates, please choose a 1-hour rental.</p>
-                  </div>
-                  <div>
-                    <label for="jetskiPassengers" data-i18n="label_passengers">Number of passengers</label>
-                    <input id="jetskiPassengers" name="passengers" type="number" min="1" max="50" data-i18n-placeholder="ph_passengers" placeholder="Example: 4" required />
-                  </div>
-                </div>
-
-                <div class="field-grid">
-                  <div>
-                    <label for="jetskiPhone" data-i18n="label_phone">Phone number</label>
-                    <input id="jetskiPhone" name="phone" type="tel" placeholder="787-214-2058" required />
-                  </div>
-                  <div>
-                    <label for="jetskiEmail" data-i18n="label_email">Email</label>
-                    <input id="jetskiEmail" name="email" type="email" placeholder="name@example.com" required />
-                  </div>
-                </div>
-
-                <div class="field-grid">
-                  <div>
-                    <label for="jetskiFirstName" data-i18n="label_name">First name</label>
-                    <input id="jetskiFirstName" name="firstName" type="text" required />
-                  </div>
-                </div>
-
-                <div>
-                  <label for="jetskiComments" data-i18n="label_comments">Comments</label>
-                  <textarea id="jetskiComments" name="comments" data-i18n-placeholder="ph_comments_rental" placeholder="Add any extra details about your rental if necessary"></textarea>
-                </div>
-
-                <div class="hero-actions" style="margin: 6px 0 0;">
-                  <button type="submit" class="btn btn-primary" data-i18n="btn_send_booking">Send Booking Request</button>
-                </div>
-                <div class="booking-note" data-i18n="booking_note">
-                  No payments are made through the website
-                </div>
-              </form>
             </div>
           </aside>
         </div>
@@ -3526,16 +3427,6 @@
           successMsgEs: 'Nos comunicaremos con usted pronto por mensaje de texto o correo electrónico.',
           successTipEs: 'Consejo: responda a ese mensaje para confirmar su alquiler.'
         });
-        buildExtraForm({
-          formId: 'jetskiRentalForm',
-          formName: 'jetski-rental-booking',
-          successMsgKey: 'book_rental_success_msg',
-          successTipKey: 'book_rental_success_tip',
-          successMsgEn: 'We will reach out to you shortly by text message or email.',
-          successTipEn: 'Tip: reply to that message to confirm your rental.',
-          successMsgEs: 'Nos comunicaremos con usted pronto por mensaje de texto o correo electrónico.',
-          successTipEs: 'Consejo: responda a ese mensaje para confirmar su alquiler.'
-        });
       })();
 
       // Quote modal
@@ -3770,9 +3661,9 @@
 
         // Rentals
         rentals_hero_title: 'SIN CHOFER. EXPLORE PUERTO RICO A SU MANERA',
-        rentals_hero_desc: 'Alquile un Jeep para la carretera o un jet ski para el agua y explore Puerto Rico a su propio ritmo.',
+        rentals_hero_desc: 'Alquile un Jeep por el día y explore Puerto Rico a su propio ritmo.',
         cat_rentals_title: 'Alquileres',
-        cat_rentals_desc: 'Alquile un Jeep por el día o salga en jetski por el área metro y explore Puerto Rico a su propio ritmo. Más vehículos próximamente.',
+        cat_rentals_desc: 'Alquile uno de nuestros Jeep Wrangler por el día y explore Puerto Rico a su propio ritmo. Más vehículos próximamente.',
         svc_link_rentals: 'Ver alquileres',
         prod_jeep_title: 'Alquiler de Jeep (Big Red)',
         prod_jeep_capacity: '5 personas',
@@ -3917,7 +3808,7 @@
         step3_title: 'Reciba un mensaje de texto de su Compañía de Alquiler',
         step3_desc: 'Después de recibir su solicitud, nos comunicaremos con usted con los detalles de su viaje y los pasos de confirmación.',
         step4_title: 'Recoja, Explore y Devuelva',
-        step4_desc: 'Llegue a su lugar de recogida y siga las instrucciones que le enviamos. Tome las llaves y comience su aventura. Cuando termine su alquiler, devuelva el vehículo/jetski en el lugar de entrega acordado.',
+        step4_desc: 'Llegue a su lugar de recogida y siga las instrucciones que le enviamos. Tome las llaves y comience su aventura. Cuando termine su alquiler, devuelva el vehículo en el lugar de entrega acordado.',
 
         // Reviews section
         reviews_title: 'Reseñas en TripAdvisor',
@@ -4206,7 +4097,7 @@
         var jetskiName = document.getElementById('rentalJetskiName');
         var hint = document.getElementById('rentalPickerHint');
         var rentalSelect = document.getElementById('rentalSelect');
-        if (!jeepForm || !jetskiForm) return;
+        if (!jeepForm) return;
 
         var JETSKI = 'Jetski Rental (Metro Area)';
 
@@ -4216,7 +4107,7 @@
           // Forms replace themselves with a thank-you message once submitted;
           // leave a submitted form alone rather than hiding the confirmation.
           if (!jeepForm.dataset.submitted) jeepForm.style.display = chosen && !isJetski ? '' : 'none';
-          if (!jetskiForm.dataset.submitted) jetskiForm.style.display = isJetski ? '' : 'none';
+          if (jetskiForm && !jetskiForm.dataset.submitted) jetskiForm.style.display = isJetski ? '' : 'none';
           if (hint) hint.style.display = chosen ? 'none' : '';
           // The picker lives outside both forms, so carry the choice across in a
           // hidden field on whichever form is being sent.
