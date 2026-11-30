@@ -1458,7 +1458,10 @@
       color: var(--text);
     }
     .instant-quote input[type="text"],
-    .instant-quote input[type="tel"] {
+    .instant-quote input[type="tel"],
+    .instant-quote input[type="number"],
+    .instant-quote input[type="time"],
+    .instant-quote input[type="email"] {
       width: 100%;
       padding: 12px 14px;
       border: 1px solid var(--border);
@@ -2461,6 +2464,7 @@
           <p class="card-desc" data-i18n="prod_handicap_desc">Get around Puerto Rico safely and comfortably. Our wheelchair-accessible transportation is built for families traveling with someone who uses a wheelchair or has trouble walking. We handle airport pickups, private trips, and everyday rides in vehicles fitted with a wheelchair lift. The lift lowers all the way to the ground so the passenger can roll onto it safely, then raises the wheelchair into the vehicle, where it is secured before the trip begins. Whether you need a ride from the airport, transportation to an appointment, or a way to explore the island, we are here to help. Enjoy a private, comfortable ride shaped around your family's needs.</p>
           <div class="tour-landing-actions">
             <a href="#book" class="btn btn-primary book-transport-link" data-service="Handicap Transport" data-i18n="book_now">Book Now</a>
+            <a href="#" class="btn btn-secondary open-quote-link" data-i18n="check_pricing">Check Pricing &amp; Availability</a>
           </div>
         </div>
       </div>
@@ -2605,6 +2609,11 @@
               </div>
 
               <div>
+                <label for="bookingEmail" data-i18n="label_email">Email</label>
+                <input id="bookingEmail" name="email" type="email" placeholder="name@example.com" required />
+              </div>
+
+              <div>
                 <label for="firstName" data-i18n="label_name">First name</label>
                 <input id="firstName" name="firstName" type="text" required />
               </div>
@@ -2743,55 +2752,29 @@
       <h2 id="quoteModalTitle" data-i18n="quote_title">Get a Free Quote</h2>
       <p id="quoteModalSubtitle" class="muted" style="margin:0 0 18px;" data-i18n="quote_subtitle">Fill in your trip details and receive an instant free quote.</p>
 
-      <!-- Instant Quote (Google Places Autocomplete) -->
-      <div class="instant-quote" id="instantQuote">
+      <!-- Quote request (pick up/destination use Google Places Autocomplete) -->
+      <form id="quoteForm" class="instant-quote" name="handicap-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="handicap-quote" />
+        <p class="hidden-field">
+          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+        </p>
         <div>
           <label for="quoteInstantPickup" data-i18n="iq_pickup">Pick up Location</label>
           <div class="iq-input-wrap">
-            <input id="quoteInstantPickup" type="text" autocomplete="off" data-i18n-placeholder="iq_ph_pickup" placeholder="Start typing a pickup location" />
+            <input id="quoteInstantPickup" name="pickupLocation" type="text" autocomplete="off" data-i18n-placeholder="iq_ph_pickup" placeholder="Start typing a pickup location" required />
             <button type="button" class="iq-clear" data-target="quoteInstantPickup" aria-label="Clear pick up location">&times;</button>
           </div>
         </div>
         <div>
           <label for="quoteInstantDestination" data-i18n="iq_destination">Destination</label>
           <div class="iq-input-wrap">
-            <input id="quoteInstantDestination" type="text" autocomplete="off" data-i18n-placeholder="iq_ph_destination" placeholder="Start typing a destination" />
+            <input id="quoteInstantDestination" name="destination" type="text" autocomplete="off" data-i18n-placeholder="iq_ph_destination" placeholder="Start typing a destination" required />
             <button type="button" class="iq-clear" data-target="quoteInstantDestination" aria-label="Clear destination">&times;</button>
           </div>
         </div>
         <div>
-          <label for="quoteInstantFare" data-i18n="iq_fare">Trip Fare</label>
-          <input id="quoteInstantFare" class="fare-input" type="text" readonly data-i18n-placeholder="iq_ph_fare" placeholder="Select both locations to see fare" />
-          <div class="hero-actions" style="margin: 12px 0 0;">
-            <a href="#book" class="btn btn-primary" id="quoteBookNow" data-i18n="book_now">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Expandable legacy form for larger groups -->
-      <div class="quote-expandable" id="quoteExpandable">
-        <button type="button" class="quote-expandable-toggle" id="quoteExpandableToggle" aria-expanded="false" aria-controls="quoteExpandableContent" data-i18n="quote_expandable_title">For trips of 4 or more passengers please request a free quote by filling out the form below</button>
-        <div class="quote-expandable-content" id="quoteExpandableContent">
-      <form id="quoteForm" name="free-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="free-quote" />
-        <p class="hidden-field">
-          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-        </p>
-        <div>
           <label for="quotePassengers" data-i18n="ql_passengers">Number of Passengers</label>
           <input id="quotePassengers" name="passengers" type="number" min="1" max="50" data-i18n-placeholder="ph_passengers" placeholder="Example: 4" required />
-        </div>
-        <div>
-          <label for="quotePickup" data-i18n="label_pickup">Pick up location</label>
-          <input id="quotePickup" name="pickupLocation" type="text" data-i18n-placeholder="ph_pickup" placeholder="Example: SJU Airport or hotel name" required />
-        </div>
-        <div>
-          <label for="quoteDestination" data-i18n="label_destination">Destination</label>
-          <input id="quoteDestination" name="destination" type="text" data-i18n-placeholder="ph_destination" placeholder="Example: San Juan Cruise Port" required />
-        </div>
-        <div>
-          <label for="quoteDate" data-i18n="ql_date">Date of Pick Up</label>
-          <input id="quoteDate" name="pickupDate" type="date" required />
         </div>
         <div>
           <label for="quoteTime" data-i18n="ql_time">Time of Pick Up</label>
@@ -2799,18 +2782,16 @@
           <input type="hidden" id="quoteTimeFormatted" name="pickupTime" value="" />
         </div>
         <div>
-          <label for="quotePhone" data-i18n="ql_phone">Phone Number</label>
-          <input id="quotePhone" name="phone" type="tel" data-i18n-placeholder="ph_quote_phone" placeholder="Example: 787-555-1234" required />
+          <label for="quoteEmail" data-i18n="label_email">Email</label>
+          <input id="quoteEmail" name="email" type="email" placeholder="name@example.com" required />
         </div>
+        <!-- Kept hidden so the shared autocomplete script still runs; the fare is not shown on this page. -->
+        <input id="quoteInstantFare" type="hidden" />
         <div class="hero-actions" style="margin: 6px 0 0;">
           <button type="submit" class="btn btn-primary" data-i18n="btn_send_quote">Send Quote Request</button>
         </div>
-        <div class="booking-note" data-i18n-html="quote_note">
-          After you press <strong>Send Quote Request</strong> we will contact you with a quote.
-        </div>
+        <div class="booking-note" data-i18n="quote_note_plain">After you press Send Quote Request we will contact you with a quote.</div>
       </form>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -3679,6 +3660,7 @@
       var esHtmlTranslations = {
         hero_mobile_note: 'Opción más rápida: toque <strong>Reserve Su Viaje</strong> y complete el formulario en menos de un minuto.',
         quote_note: 'Después de presionar <strong>Enviar Solicitud de Cotización</strong> le contactaremos con una cotización.',
+        quote_note_plain: 'Después de presionar Enviar Solicitud de Cotización le contactaremos con una cotización.',
         prod_welcraft_length_text: '$900 — viaje de 4 horas<br>$1,100 — viaje de 6 horas',
         prod_riviera_length_text: '$1,850 — viaje de 4 horas<br>$2,200 — viaje de 6 horas',
         prod_lagoon_length_text: '$2,325 — viaje de 4 horas<br>$2,825 — viaje de 6 horas',
@@ -4191,6 +4173,13 @@
           // Let the default anchor + existing smooth-scroll handler take over
         });
       }
+
+      // Enter picks an autocomplete suggestion; don't let it submit the quote form early.
+      [pickupInput, destinationInput].forEach(function(input) {
+        input.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') e.preventDefault();
+        });
+      });
 
       window.initQuoteAutocomplete = function() {
         bindAutocomplete(pickupInput, function(loc) {

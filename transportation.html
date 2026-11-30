@@ -2480,7 +2480,7 @@
                 <select id="serviceType" name="serviceType" required>
                   <option value="" disabled selected data-i18n="ph_service_type">Choose a service</option>
                   <option value="Airport Transfers" data-i18n="service_airport">Airport Transfers</option>
-                  <option value="Ferry Tickets" data-i18n="service_cruise">Ferry Terminal Transfer</option>
+                  <option value="Ferry Tickets" data-i18n="service_ferry_tickets">Ferry Tickets</option>
                   <option value="Excursions Transport" data-i18n="service_excursions">Excursions Transport</option>
                   <option value="Luxury Travel" data-i18n="service_luxury">Luxury Travel</option>
                   <option value="Handicap Transport" data-i18n="service_handicap">Handicap Transport</option>
@@ -2536,6 +2536,11 @@
               </div>
 
               <div>
+                <label for="bookingEmail" data-i18n="label_email">Email</label>
+                <input id="bookingEmail" name="email" type="email" placeholder="name@example.com" required />
+              </div>
+
+              <div>
                 <label for="firstName" data-i18n="label_name">First name</label>
                 <input id="firstName" name="firstName" type="text" required />
               </div>
@@ -2543,6 +2548,96 @@
               <div>
                 <label for="comments" data-i18n="label_comments">Comments</label>
                 <textarea id="comments" name="comments" data-i18n-placeholder="ph_comments" placeholder="Add any extra details about your trip if necessary (flight number/airline, need/have car seat, number of bags or golf bags)"></textarea>
+              </div>
+
+              <div class="hero-actions" style="margin: 6px 0 0;">
+                <button type="submit" class="btn btn-primary" data-i18n="btn_send_booking">Send Booking Request</button>
+              </div>
+              <div class="booking-note" data-i18n="booking_note">
+                No payments are made through the website
+              </div>
+            </form>
+
+              <!-- Choosing "Ferry Tickets" swaps the transportation form for the ferry ticket form used on the Ferry Tickets page. -->
+              <h2 id="ferry-booking-title" data-i18n="book_ferry_form_title" style="display:none;">Book your tickets</h2>
+              <form id="ferryBookingForm" name="ferry-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="display:none;">
+              <input type="hidden" name="form-name" value="ferry-booking" />
+              <p class="hidden-field">
+                <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+              </p>
+              <div>
+                <label for="f_serviceType" data-i18n="label_service_type">Service type</label>
+                <select id="f_serviceType">
+                  <option value="Airport Transfers" data-i18n="service_airport">Airport Transfers</option>
+                  <option value="Ferry Tickets" selected data-i18n="service_ferry_tickets">Ferry Tickets</option>
+                  <option value="Excursions Transport" data-i18n="service_excursions">Excursions Transport</option>
+                  <option value="Luxury Travel" data-i18n="service_luxury">Luxury Travel</option>
+                  <option value="Handicap Transport" data-i18n="service_handicap">Handicap Transport</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="f_destination" data-i18n="label_destination">Destination</label>
+                <select id="f_destination" name="destination" required>
+                  <option value="" disabled selected data-i18n="ph_destination_select">Choose a destination</option>
+                  <option value="Vieques">Vieques</option>
+                  <option value="Culebra">Culebra</option>
+                </select>
+              </div>
+
+              <div class="field-grid">
+                <div>
+                  <label for="f_departureDate" data-i18n="label_departure_date">Departure date</label>
+                  <input id="f_departureDate" name="departureDate" type="date" required />
+                </div>
+                <div>
+                  <label for="f_returnDate" data-i18n="label_return_date">Return date</label>
+                  <input id="f_returnDate" name="returnDate" type="date" required />
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div>
+                  <label for="f_departureTime" data-i18n="label_departure_time">Departure time</label>
+                  <select id="f_departureTime" name="departureTime" required>
+                    <option value="" disabled selected data-i18n="ph_ferry_time_select">Choose a time</option>
+                  </select>
+                  <div class="helper" id="f_departureTimeHelper" data-i18n="helper_ferry_time">Choose a destination and date to see the available ferry times.</div>
+                </div>
+                <div>
+                  <label for="f_returnTime" data-i18n="label_return_time">Return time</label>
+                  <select id="f_returnTime" name="returnTime" required>
+                    <option value="" disabled selected data-i18n="ph_ferry_time_select">Choose a time</option>
+                  </select>
+                  <div class="helper" id="f_returnTimeHelper" data-i18n="helper_ferry_time">Choose a destination and date to see the available ferry times.</div>
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div>
+                  <label for="f_passengers" data-i18n="label_passengers">Number of passengers</label>
+                  <input id="f_passengers" name="passengers" type="number" min="1" max="50" data-i18n-placeholder="ph_passengers" placeholder="Example: 4" required />
+                </div>
+                <div>
+                  <label for="f_phone" data-i18n="label_phone">Phone number</label>
+                  <input id="f_phone" name="phone" type="tel" placeholder="787-214-2058" required />
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div>
+                  <label for="f_email" data-i18n="label_email">Email</label>
+                  <input id="f_email" name="email" type="email" placeholder="name@example.com" required />
+                </div>
+                <div>
+                  <label for="f_fullName" data-i18n="label_full_name">Full name</label>
+                  <input id="f_fullName" name="fullName" type="text" required />
+                </div>
+              </div>
+
+              <div>
+                <label for="f_comments" data-i18n="label_comments">Comments</label>
+                <textarea id="f_comments" name="comments" data-i18n-placeholder="ph_comments_ferry" placeholder="Write the full name of all passengers and their ages"></textarea>
               </div>
 
               <div class="hero-actions" style="margin: 6px 0 0;">
@@ -3441,6 +3536,17 @@
         ph_service_type: 'Elija un servicio',
         service_airport: 'Traslados al Aeropuerto',
         service_cruise: 'Traslado al Terminal de Ferry',
+        service_ferry_tickets: 'Boletos de Ferry',
+        book_ferry_form_title: 'Reserve sus boletos',
+        label_departure_date: 'Fecha de salida',
+        label_return_date: 'Fecha de regreso',
+        label_return_time: 'Hora de regreso',
+        label_full_name: 'Nombre completo',
+        ph_destination_select: 'Elija un destino',
+        ph_ferry_time_select: 'Elija un horario',
+        helper_ferry_time: 'Elija un destino y una fecha para ver los horarios de ferry disponibles.',
+        book_ferry_success_msg: 'Verificaremos la disponibilidad de boletos y nos comunicaremos con usted pronto por mensaje de texto.',
+        book_ferry_success_tip: 'Consejo: responda al mensaje de texto para confirmar sus boletos de ferry.',
         service_excursions: 'Transporte para Excursiones',
         service_luxury: 'Viaje de Lujo',
         service_handicap: 'Transporte para Personas con Discapacidad',
@@ -3529,6 +3635,7 @@
 
       // Placeholder translations
       var esPlaceholders = {
+        ph_comments_ferry: 'Escriba el nombre completo de todos los pasajeros y sus edades',
         ph_pickup: 'Ejemplo: Aeropuerto SJU o nombre del hotel',
         ph_destination: 'Ejemplo: Puerto de Cruceros de San Juan',
         ph_passengers: 'Ejemplo: 4',
@@ -3555,6 +3662,8 @@
 
       // English translations for dynamically added elements
       var enTranslations = {
+        book_ferry_success_msg: 'We will check ticket availability and reach out to you shortly via text message.',
+        book_ferry_success_tip: 'Tip: reply to the text message to confirm your ferry tickets.',
         quote_success_title: 'Quote request sent!',
         quote_success_subtitle: 'The driver will reach out to you shortly.',
         quote_success_tip: 'Pro tip: most quotes are flexible. Just check with your driver and they\'ll help you out.',
@@ -4494,6 +4603,194 @@
         // Card widths settle once the lazy-loaded photos have a size, so re-check then.
         window.addEventListener('load', sync);
         sync();
+      });
+    })();
+  </script>
+  <script>
+    // Ferry Tickets: picking "Ferry Tickets" as the service swaps the
+    // transportation form for the ferry ticket form (same as the Ferry Tickets page).
+    (function () {
+      var bookingForm = document.getElementById('bookingForm');
+      var bookingTitle = document.getElementById('booking-title');
+      var ferryForm = document.getElementById('ferryBookingForm');
+      var ferryTitle = document.getElementById('ferry-booking-title');
+      var serviceSelect = document.getElementById('serviceType');
+      var ferryServiceSelect = document.getElementById('f_serviceType');
+      if (!bookingForm || !ferryForm || !serviceSelect || !ferryServiceSelect) return;
+
+      var FERRY = 'Ferry Tickets';
+
+      function showFerry(isFerry) {
+        bookingForm.style.display = isFerry ? 'none' : '';
+        if (bookingTitle) bookingTitle.style.display = isFerry ? 'none' : '';
+        ferryForm.style.display = isFerry ? '' : 'none';
+        if (ferryTitle) ferryTitle.style.display = isFerry ? '' : 'none';
+      }
+
+      function sync() {
+        if (serviceSelect.value === FERRY) {
+          ferryServiceSelect.value = FERRY;
+          showFerry(true);
+        } else {
+          showFerry(false);
+        }
+      }
+
+      serviceSelect.addEventListener('change', sync);
+      ferryServiceSelect.addEventListener('change', function () {
+        if (ferryServiceSelect.value === FERRY) return;
+        serviceSelect.value = ferryServiceSelect.value;
+        ferryServiceSelect.value = FERRY;
+        showFerry(false);
+      });
+
+      // "Book Now" links set the service without firing a change event.
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.book-transport-link, .book-roundtrip-link')) {
+          setTimeout(sync, 0);
+        }
+      });
+
+      sync();
+
+      // Ferry departure/return times by destination and day type.
+      // weekday = Monday through Friday, weekend = Saturday and Sunday.
+      var FERRY_SCHEDULES = {
+        Culebra: {
+          weekday: {
+            departure: ['3:30 AM', '5:30 AM', '9:00 AM', '12:30 PM', '3:30 PM', '5:30 PM', '7:30 PM'],
+            return: ['6:00 AM', '8:00 AM', '11:30 AM', '3:30 PM', '5:30 PM', '7:30 PM', '9:30 PM']
+          },
+          weekend: {
+            departure: ['3:30 AM', '5:30 AM', '8:00 AM', '9:00 AM', '2:00 PM', '6:00 PM', '7:00 PM'],
+            return: ['6:00 AM', '8:00 AM', '11:00 AM', '1:00 PM', '4:00 PM', '8:00 PM', '9:30 PM']
+          }
+        },
+        Vieques: {
+          weekday: {
+            departure: ['4:30 AM', '4:45 AM', '8:30 AM', '1:00 PM', '3:00 PM', '4:45 PM', '6:30 PM', '8:00 PM'],
+            return: ['6:00 AM', '7:15 AM', '10:00 AM', '3:00 PM', '4:30 PM', '7:15 PM', '8:30 PM', '9:30 PM']
+          },
+          weekend: {
+            departure: ['4:30 AM', '8:30 AM', '10:00 AM', '1:30 PM', '4:00 PM', '8:00 PM'],
+            return: ['6:00 AM', '10:00 AM', '12:00 PM', '3:30 PM', '5:30 PM', '9:30 PM']
+          }
+        }
+      };
+
+      var destinationSelect = document.getElementById('f_destination');
+      var departureDateInput = document.getElementById('f_departureDate');
+      var returnDateInput = document.getElementById('f_returnDate');
+      var departureTimeSelect = document.getElementById('f_departureTime');
+      var returnTimeSelect = document.getElementById('f_returnTime');
+
+      function getDayType(dateValue) {
+        if (!dateValue) return '';
+        var parts = dateValue.split('-');
+        if (parts.length !== 3) return '';
+        var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(date.getTime())) return '';
+        var day = date.getDay();
+        return (day === 0 || day === 6) ? 'weekend' : 'weekday';
+      }
+
+      function getFerryTimes(destination, dateValue, direction) {
+        var schedule = FERRY_SCHEDULES[destination];
+        var dayType = getDayType(dateValue);
+        if (!schedule || !dayType) return [];
+        return schedule[dayType][direction] || [];
+      }
+
+      function fillTimeSelect(select, helper, times) {
+        if (!select) return;
+        var previous = select.value;
+        for (var i = select.options.length - 1; i >= 0; i--) {
+          if (select.options[i].value !== '') select.remove(i);
+        }
+        times.forEach(function (time) {
+          var option = document.createElement('option');
+          option.value = time;
+          option.textContent = time;
+          select.appendChild(option);
+        });
+        select.value = times.indexOf(previous) !== -1 ? previous : '';
+        if (helper) helper.hidden = times.length > 0;
+      }
+
+      function refreshFerryTimes() {
+        var destination = destinationSelect ? destinationSelect.value : '';
+        fillTimeSelect(departureTimeSelect, document.getElementById('f_departureTimeHelper'),
+          getFerryTimes(destination, departureDateInput ? departureDateInput.value : '', 'departure'));
+        fillTimeSelect(returnTimeSelect, document.getElementById('f_returnTimeHelper'),
+          getFerryTimes(destination, returnDateInput ? returnDateInput.value : '', 'return'));
+      }
+
+      [destinationSelect, departureDateInput, returnDateInput].forEach(function (el) {
+        if (el) el.addEventListener('change', refreshFerryTimes);
+      });
+      refreshFerryTimes();
+
+      var isSubmitting = false;
+      ferryForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (isSubmitting) return;
+        var submitBtn = ferryForm.querySelector('button[type="submit"]');
+        var isEs = document.documentElement.getAttribute('lang') === 'es';
+
+        var requiredFields = ferryForm.querySelectorAll('[required]');
+        for (var i = 0; i < requiredFields.length; i++) {
+          if (!requiredFields[i].value || !String(requiredFields[i].value).trim()) {
+            alert(isEs
+              ? 'Por favor complete todos los campos requeridos antes de enviar su solicitud de reserva.'
+              : 'Please complete all required fields before sending your booking request.');
+            return;
+          }
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = isEs ? 'Enviando…' : 'Sending…';
+
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(ferryForm)).toString()
+        }).then(function (response) {
+          isEs = document.documentElement.getAttribute('lang') === 'es';
+          if (response.ok) {
+            if (typeof gtag === 'function') {
+              gtag('event', 'form_submit', {
+                form_id: 'ferryBookingForm',
+                form_name: 'ferry-booking',
+                send_to: 'AW-18039811113'
+              });
+            }
+            if (ferryTitle) {
+              ferryTitle.textContent = isEs ? '¡Solicitud de reserva enviada!' : 'Booking request sent!';
+              ferryTitle.style.color = 'var(--primary)';
+              ferryTitle.style.textAlign = 'center';
+              ferryTitle.setAttribute('data-i18n', 'book_form_success_title');
+            }
+            ferryForm.innerHTML = '<div style="text-align:center;padding:24px 0;">' +
+              '<p style="margin:0 0 12px;font-size:1.1rem;color:var(--primary);font-weight:600;" data-i18n="book_ferry_success_msg">' +
+              (isEs ? 'Verificaremos la disponibilidad de boletos y nos comunicaremos con usted pronto por mensaje de texto.' : 'We will check ticket availability and reach out to you shortly via text message.') +
+              '</p>' +
+              '<p style="margin:0;font-size:0.95rem;color:var(--muted);line-height:1.6;" data-i18n="book_ferry_success_tip">' +
+              (isEs ? 'Consejo: responda al mensaje de texto para confirmar sus boletos de ferry.' : 'Tip: reply to the text message to confirm your ferry tickets.') +
+              '</p></div>';
+          } else {
+            alert(isEs ? 'Hubo un problema al enviar su solicitud. Por favor intente de nuevo.' : 'There was a problem sending your request. Please try again.');
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = isEs ? 'Enviar Solicitud de Reserva' : 'Send Booking Request';
+          }
+        }).catch(function () {
+          var isEs2 = document.documentElement.getAttribute('lang') === 'es';
+          alert(isEs2 ? 'Hubo un problema al enviar su solicitud. Por favor intente de nuevo.' : 'There was a problem sending your request. Please try again.');
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = isEs2 ? 'Enviar Solicitud de Reserva' : 'Send Booking Request';
+        });
       });
     })();
   </script>
